@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Polígono de Frecuencias — UNIVALLE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-side">UNIVALLE</div>
+    <div class="header-center">
+      <span class="title-light">Polígono de</span>
+      <span class="title-bold">FRECUENCIAS</span>
+      <div class="header-badge">🔍 Estadística Computacional</div>
+    </div>
+    <div class="header-decor">
+      <div class="decor-circle c1"></div>
+      <div class="decor-circle c2"></div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-wrap">
+
+    <!-- DATOS -->
+    <section class="card">
+      <h2 class="card-title">📋 Datos</h2>
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th>Límite inferior</th>
+            <th>Límite superior</th>
+            <th>Frecuencia</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="controls">
+        <button id="addRow"      class="btn btn-teal">＋ Añadir fila</button>
+        <button id="plot"        class="btn btn-coral">📊 Graficar</button>
+        <button id="loadExample" class="btn btn-outline">↺ Cargar ejemplo</button>
+        <button id="reset"       class="btn btn-danger">✕ Reset</button>
+        <button id="exportXlsx"  class="btn btn-teal">⬇ Exportar Excel</button>
+        <button id="saveToDir"   class="btn btn-outline">📁 Guardar en carpeta</button>
+        <button id="prepareForNode" style="display:none"></button>
+      </div>
+    </section>
+
+    <!-- GRÁFICO -->
+    <section class="card">
+      <h2 class="card-title">📈 Gráfico — Polígono de Frecuencias</h2>
+      <div class="canvas-wrap">
+        <canvas id="chart"></canvas>
+      </div>
+    </section>
+
+    <!-- PASOS + PUNTOS -->
+    <section class="card">
+      <h2 class="card-title">📖 Cómo construirlo</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <p>Dibujar <strong>ejes</strong>: Eje X → punto medio del intervalo, Eje Y → frecuencia.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <p>Calcular el <strong>punto medio</strong>: (límite inferior + límite superior) ÷ 2</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <p>Colocar los <strong>puntos</strong> (punto medio, frecuencia) sobre el plano.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <p>Unir los puntos con <strong>líneas rectas</strong> para formar el polígono.</p>
+        </div>
+      </div>
+      <div id="midpoints" class="midpoints-box"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-uni">UNIVALLE</span>
+        <span class="footer-sub">Estadística Computacional · 2026</span>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-team">
+        <span class="footer-grupo">Grupo: <strong>Azul</strong></span>
+        <ul class="footer-names">
+          <li>Carolina Cisneros Arroyo</li>
+          <li>Jhomayra Mamani Choqueticlla</li>
+          <li>Noemy Molina Garrón</li>
+          <li>Wendy Ramírez Veizaga</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
